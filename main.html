@@ -3,197 +3,229 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>SkillCraft Technology</title>
+<title>Stopwatch</title>
 <style>
   body {
-    margin: 0;
     font-family: Arial, sans-serif;
-  }
-
-  /* Fixed navigation bar */
-  nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    background-color: transparent;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    z-index: 1000;
-  }
-
-  /* Background when scrolled */
-  nav.scrolled {
-    background-color: #222;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
-
-  ul.nav-menu {
-    margin: 0;
-    padding: 0 20px;
-    list-style: none;
+    background: #f0f0f0;
     display: flex;
-    height: 60px;
-    align-items: center;
-  }
-
-  ul.nav-menu li {
-    margin-right: 25px;
-  }
-
-  ul.nav-menu li:last-child {
-    margin-right: 0;
-  }
-
-  ul.nav-menu li a {
-    text-decoration: none;
-    color: #eee;
-    font-weight: 600;
-    padding: 10px 15px;
-    border-radius: 5px;
-    transition: transform 0.3s ease, background-color 0.3s ease;
-    display: inline-block;
-  }
-
-  ul.nav-menu li a:hover,
-  ul.nav-menu li a:focus {
-    background-color: #f39c12;
-    color: #222;
-    outline: none;
-    transform: scale(1.1);
-  }
-
-  header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 1000;
-  }
-
-  /* Adjust padding for content to avoid overlap */
-  body > div {
-    padding-top: 140px;
-  }
-
-  /* Add animations for smooth scrolling */
-  html {
-    scroll-behavior: smooth;
-  }
-
-  /* Add fade-in animation to sections */
-  section {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-
-  section.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  section {
-    display: flex;
-    flex-direction: column;
+    height: 100vh;
     align-items: center;
     justify-content: center;
+    margin: 0;
+  }
+  .stopwatch {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    width: 320px;
     text-align: center;
-    padding: 40px 20px;
-    gap: 20px;
   }
-
-  section img {
-    max-width: 80%;
-    height: auto;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  .time {
+    font-size: 3rem;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
   }
-
-  section h1 {
+  .buttons {
+    margin-bottom: 1rem;
+  }
+  button {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 0.6rem 1.2rem;
+    margin: 0 0.3rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+  }
+  button:disabled {
+    background: #a0a0a0;
+    cursor: default;
+  }
+  button:hover:not(:disabled) {
+    background: #0056b3;
+  }
+  .laps {
+    max-height: 180px;
+    overflow-y: auto;
+    text-align: left;
+    border-top: 1px solid #ccc;
+    padding-top: 0.5rem;
+  }
+  .lap {
+    font-size: 1rem;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  .lap-number {
+    font-weight: bold;
+  }
+  .clock-dial {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    border: 5px solid #007bff;
+    border-radius: 50%;
+    margin: 1rem auto;
+    background: white;
+  }
+  .clock-hand {
+    position: absolute;
+    width: 2px;
+    height: 90px;
+    background: #007bff;
+    top: 10px;
+    left: 50%;
+    transform-origin: bottom;
+    transform: translateX(-50%) rotate(0deg);
+    transition: transform 0.1s linear;
+  }
+  .heading {
     font-size: 2rem;
-    margin-bottom: 10px;
+    font-weight: bold;
+    margin-bottom: 1rem;
+  }
+  .button-click-animation {
+    animation: clickEffect 0.3s ease-in-out;
   }
 
-  section p {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    max-width: 800px;
-  }
-
-  /* Adjust padding for content to avoid overlap */
-  body > div {
-    padding-top: 140px;
+  @keyframes clickEffect {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(0.9);
+    }
+    100% {
+      transform: scale(1);
+    }
   }
 </style>
 </head>
 <body>
-  <header style="text-align: center; padding: 20px; background-color: #222; color: #eee; font-size: 24px; font-weight: bold;">
-    SkillCraft Technology
-  </header>
-
-  <nav id="nav">
-    <ul class="nav-menu">
-      <li><a href="#home" tabindex="1">Home</a></li>
-      <li><a href="#about" tabindex="2">About</a></li>
-      <li><a href="#projects" tabindex="3">Projects</a></li>
-      <li><a href="#contact" tabindex="4">Contact</a></li>
-    </ul>
-  </nav>
-
-  <div style="padding-top: 80px;">
-    <section id="home" style="height:800px; padding:20px;">
-      <h1 style="margin-top: 60px;">Home Section</h1>
-      <p>Welcome to SkillCraft Technology! We are your gateway to innovative solutions and cutting-edge technology. Scroll down to explore more!</p>
-      <img src="https://media.gettyimages.com/id/1335295270/photo/global-connection.jpg?s=612x612&w=0&k=20&c=pVIatR8XcihqKTDnISYXNWvSkpZkdeJJa3YNfk9zC6g=" alt="Home Section Image" style="width:100%; margin-top:20px;" />
-    </section>
-    <section id="about" style="height:800px; padding:20px;">
-      <h1 style="margin-top: 60px;">About Section</h1>
-      <p>At SkillCraft Technology, we are dedicated to providing the best services and ensuring customer satisfaction. Our team of experts is here to help you succeed.</p>
-      <img src="https://cdn.create.vista.com/api/media/small/443039026/stock-photo-industry-4-0-technology-concept-smart-factory-for-fourth-industrial-revolution" alt="About Section Image" style="width:100%; margin-top:20px;" />
-    </section>
-    <section id="projects" style="height:800px; padding:20px;">
-      <h1 style="margin-top: 60px;">Projects Section</h1>
-      <p>Explore our projects here. We take pride in our innovative and impactful work that makes a difference in the world of technology.</p>
-      <img src="https://media.gettyimages.com/id/2148123501/photo/big-data-structure-blocks-concept.jpg?s=612x612&w=0&k=20&c=PlEqZm4p-LB6Y6WbVNJigy7LyM9uxZVGO67rC_XI0a4=" alt="Projects Section Image" style="width:100%; margin-top:20px;" />
-    </section>
-    <section id="contact" style="height:800px; padding:20px;">
-      <h1 style="margin-top: 60px;">Contact Section</h1>
-      <p>Get in touch with SkillCraft Technology! We would love to hear from you and answer any questions you may have. Let's connect and create something amazing together.</p>
-      <img src="https://media.gettyimages.com/id/2070763900/photo/data-patterns-emerging-over-europe-dark-blue-analyzing-global-data-flow-business-technology.jpg?s=612x612&w=0&k=20&c=IoCi1osx_wR9uaeTcuRQkagIirLo3bkCmXtHFa7fqtY=" alt="Contact Section Image" style="width:100%; margin-top:20px;" />
-    </section>
+  <div class="stopwatch" role="region" aria-label="Stopwatch">
+    <div class="heading">StopWatch</div>
+    <div class="clock-dial">
+      <div id="clockHand" class="clock-hand"></div>
+    </div>
+    <div id="time" class="time" aria-live="polite">00:00:00.000</div>
+    <div class="buttons">
+      <button id="startBtn" aria-label="Start Stopwatch">Start</button>
+      <button id="pauseBtn" aria-label="Pause Stopwatch" disabled>Pause</button>
+      <button id="resetBtn" aria-label="Reset Stopwatch" disabled>Reset</button>
+      <button id="lapBtn" aria-label="Record Lap Time" disabled>Lap</button>
+    </div>
+    <div class="laps" aria-label="Lap times" id="laps"></div>
   </div>
 
-  <footer style="text-align: center; padding: 20px; background-color: #222; color: #eee; font-size: 16px; position: fixed; bottom: 0; width: 100%;">
-    &copy; 2025 SkillCraft Technology. All rights reserved. | Contact us: <a href="https://skillcrafttech.com/" style="color: #f39c12; text-decoration: none;">https://skillcrafttech.com/</a> | Follow us on <a href="https://www.linkedin.com/company/skillcraft-technology/posts/?feedView=all" style="color: #f39c12; text-decoration: none;">LinkedIn</a>, <a href="https://x.com/SkillCraftTech" style="color: #f39c12; text-decoration: none;">Twitter</a>, <a href="https://www.instagram.com/skillcrafttechnology/" style="color: #f39c12; text-decoration: none;">Instagram</a>
-  </footer>
+<script>
+  const startBtn = document.getElementById('startBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const lapBtn = document.getElementById('lapBtn');
+  const timeDisplay = document.getElementById('time');
+  const lapsContainer = document.getElementById('laps');
+  const clockHand = document.getElementById('clockHand');
 
-  <script>
-    const nav = document.getElementById('nav');
+  let startTime = 0;
+  let elapsedTime = 0;
+  let timerInterval = null;
+  let lapTimes = [];
 
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        nav.classList.add('scrolled');
-      } else {
-        nav.classList.remove('scrolled');
-      }
-    });
+  function formatTime(time) {
+    const milliseconds = time % 1000;
+    const totalSeconds = Math.floor(time / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
 
-    const sections = document.querySelectorAll('section');
+    return (
+      String(hours).padStart(2, '0') + ':' +
+      String(minutes).padStart(2, '0') + ':' +
+      String(seconds).padStart(2, '0') + '.' +
+      String(milliseconds).padStart(3, '0')
+    );
+  }
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-        }
-      });
-    }, {
-      threshold: 0.1
-    });
+  function updateTime() {
+    elapsedTime = Date.now() - startTime;
+    timeDisplay.textContent = formatTime(elapsedTime);
+    updateClockDial();
+  }
 
-    sections.forEach(section => {
-      observer.observe(section);
-    });
-  </script>
+  function updateClockDial() {
+    const seconds = (elapsedTime / 1000) % 60;
+    const rotation = (seconds / 60) * 360;
+    clockHand.style.transform = `translateX(-50%) rotate(${rotation}deg)`;
+  }
 
+  function start() {
+    startTime = Date.now() - elapsedTime;
+    timerInterval = setInterval(updateTime, 10);
+    startBtn.disabled = true;
+    pauseBtn.disabled = false;
+    resetBtn.disabled = false;
+    lapBtn.disabled = false;
+  }
+
+  function pause() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    startBtn.disabled = false;
+    pauseBtn.disabled = true;
+    lapBtn.disabled = true;
+  }
+
+  function reset() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    elapsedTime = 0;
+    lapTimes = [];
+    timeDisplay.textContent = '00:00:00.000';
+    lapsContainer.innerHTML = '';
+    startBtn.disabled = false;
+    pauseBtn.disabled = true;
+    resetBtn.disabled = true;
+    lapBtn.disabled = true;
+  }
+
+  function recordLap() {
+    lapTimes.push(elapsedTime);
+    const lapElement = document.createElement('div');
+    lapElement.className = 'lap';
+    lapElement.textContent = `Lap ${lapTimes.length}: ${formatTime(elapsedTime)}`;
+    lapsContainer.prepend(lapElement);
+  }
+
+  function addClickAnimation(button) {
+    button.classList.add('button-click-animation');
+    button.addEventListener('animationend', () => {
+      button.classList.remove('button-click-animation');
+    }, { once: true });
+  }
+
+  startBtn.addEventListener('click', () => {
+    addClickAnimation(startBtn);
+    start();
+  });
+
+  pauseBtn.addEventListener('click', () => {
+    addClickAnimation(pauseBtn);
+    pause();
+  });
+
+  resetBtn.addEventListener('click', () => {
+    addClickAnimation(resetBtn);
+    reset();
+  });
+
+  lapBtn.addEventListener('click', () => {
+    addClickAnimation(lapBtn);
+    recordLap();
+  });
+</script>
 </body>
 </html>
